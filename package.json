@@ -1,0 +1,22 @@
+{
+  "name": "reyva-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reyva — creative & technology agency website. Next.js static export.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "python3 -m http.server 4173 --directory out",
+    "package": "npm run build && cd out && rm -f ../reyva-static-site.zip && zip -r -X -q ../reyva-static-site.zip . && cd .. && echo \"Created reyva-static-site.zip (contents of /out)\""
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

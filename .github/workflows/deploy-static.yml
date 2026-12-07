@@ -1,0 +1,38 @@
+# Optional: builds the static export and publishes the CONTENTS of /out to the
+# `porkbun-deploy` branch. Point Porkbun Static Hosting's "GitHub Connect" at
+# that branch. Set the NEXT_PUBLIC_* values under
+# Settings → Secrets and variables → Actions → Variables.
+name: Build static site for Porkbun
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_FORMSPREE_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORMSPREE_ENDPOINT }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+      - name: Publish /out to the porkbun-deploy branch
+        run: |
+          cd out
+          touch .nojekyll
+          git init -q
+          git checkout -q -b porkbun-deploy
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Deploy ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" porkbun-deploy

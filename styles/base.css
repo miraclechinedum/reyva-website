@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Reyva — base: design tokens, reset, typography primitives, motion
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --paper: #f4f1ea;
+  --paper-deep: #eae6dd;
+  --ink: #171717;
+  --ink-soft: #111;
+  --violet: #5b45f5;
+  --violet-soft: #a49afc;
+  --lime: #d5f45b;
+  --orange: #ff765e;
+  --white: #fffdf8;
+
+  /* Neutrals (tuned for AA contrast on paper) */
+  --muted: #615f58;
+  --muted-2: #6c6a63;
+  --muted-on-ink: #aaa8a0;
+  --line: rgba(23, 23, 23, 0.18);
+  --line-on-ink: rgba(255, 255, 255, 0.22);
+  --error: #c2361f;
+  --error-on-ink: #ff9b87;
+
+  /* Typography — next/font provides the --font-* variables */
+  --display: var(--font-display), 'Space Grotesk', Arial, sans-serif;
+  --body: var(--font-body), 'DM Sans', Arial, sans-serif;
+  --mono: var(--font-mono), 'DM Mono', ui-monospace, monospace;
+  --serif: Georgia, 'Times New Roman', serif;
+
+  /* Layout */
+  --shell: min(1320px, calc(100% - 96px));
+  --header-h: 84px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.nav-locked {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin-top: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-200%);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.section-shell {
+  width: var(--shell);
+  margin-inline: auto;
+}
+
+/* ---- Mono label family ---- */
+.eyebrow,
+.section-kicker,
+.hero-meta,
+.work-note,
+.process-index,
+.form-heading,
+.footer-bottom,
+.statement-label {
+  font: 10px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted-2);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 31px;
+  color: #57564f;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 0 4px rgba(91, 69, 245, 0.12);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  50% {
+    box-shadow: 0 0 0 7px rgba(91, 69, 245, 0.04);
+  }
+}
+
+/* ---- Scroll reveal ----
+   Native CSS scroll-driven animation: runs on the compositor, needs no
+   JavaScript, and degrades to fully visible content where unsupported. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 6%) entry calc(55% + var(--i, 0) * 6%);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Page transition on navigation ---- */
+.page-transition {
+  animation: page-in 0.7s var(--ease-out);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---- Loading state ---- */
+.page-loading {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  font: 10px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.loading-mark {
+  animation: spin-mark 1.4s var(--ease-in-out) infinite;
+}
+
+@keyframes spin-mark {
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Reduced motion: honour the user's preference everywhere ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    animation: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --shell: min(calc(100% - 56px), 860px);
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --shell: calc(100% - 38px);
+    --header-h: 68px;
+  }
+
+  .section-kicker {
+    font-size: 9px;
+    gap: 12px;
+  }
+}
